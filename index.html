@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial — Tráfego Pago para Lançamentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;500;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #06080C;
+    --surface: #0C0F16;
+    --surface2: #111520;
+    --border: rgba(255,255,255,0.06);
+    --green: #00FF7F;
+    --green-dim: rgba(0,255,127,0.12);
+    --green-glow: rgba(0,255,127,0.35);
+    --white: #F0F2F5;
+    --muted: #5A6070;
+    --accent2: #00D4FF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px 128px;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* GRID BACKGROUND */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,127,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,127,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(6,8,12,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--green);
+    text-transform: uppercase;
+  }
+
+  .nav-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===================== HERO ===================== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    overflow: hidden;
+  }
+
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--green);
+  }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 140px);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin-bottom: 40px;
+    max-width: 900px;
+  }
+
+  .hero-headline span {
+    color: var(--green);
+    position: relative;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 56px;
+  }
+
+  .hero-sub strong {
+    color: var(--white);
+    font-weight: 400;
+  }
+
+  .hero-scroll {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.3s;
+    width: fit-content;
+    border: none;
+    background: none;
+    text-decoration: none;
+  }
+
+  .hero-scroll:hover { color: var(--green); }
+
+  .scroll-arrow {
+    width: 32px;
+    height: 32px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* Stats strip */
+  .hero-stats {
+    position: absolute;
+    right: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-item {
+    text-align: right;
+    padding: 20px 24px;
+    border-left: 1px solid var(--border);
+  }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--green);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ===================== PROBLEMA ===================== */
+  #problema {
+    padding: 120px 48px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label span {
+    color: var(--green);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 88px);
+    line-height: 0.95;
+    margin-bottom: 64px;
+    max-width: 700px;
+  }
+
+  .problema-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    max-width: 900px;
+  }
+
+  .problema-item {
+    background: var(--surface);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .problema-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255,60,60,0.5), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .problema-item:hover::before { opacity: 1; }
+
+  .problema-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,60,60,0.5);
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+
+  .problema-text {
+    font-size: 15px;
+    color: var(--white);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .problema-text strong { color: rgba(255,60,60,0.8); }
+
+  /* ===================== SOLUÇÃO ===================== */
+  #solucao {
+    padding: 120px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .solucao-left {}
+
+  .anos-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 32px;
+  }
+
+  .anos-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--green);
+    opacity: 0.3;
+  }
+
+  .anos-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--green);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    max-width: 80px;
+    line-height: 1.4;
+  }
+
+  .solucao-body {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .solucao-body strong { color: var(--white); font-weight: 500; }
+
+  .solucao-right {
+    position: relative;
+  }
+
+  .solucao-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .solucao-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 20%, var(--green-dim), transparent 60%);
+    pointer-events: none;
+  }
+
+  .card-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .card-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .card-body {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .differentials {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .diff-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+
+  .diff-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px var(--green-glow);
+  }
+
+  /* ===================== INCLUIDO ===================== */
+  #incluido {
+    padding: 120px 48px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .incluido-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .feature-card {
+    background: var(--surface2);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: background 0.3s;
+  }
+
+  .feature-card:hover {
+    background: var(--surface);
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .feature-card:hover::before { transform: scaleX(1); }
+
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 24px;
+    color: var(--green);
+  }
+
+  .feature-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .feature-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+
+  .feature-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ===================== PROCESSO ===================== */
+  #processo {
+    padding: 120px 48px;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 64px;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--green), var(--green), transparent);
+    opacity: 0.2;
+  }
+
+  .step {
+    padding: 0 24px;
+    position: relative;
+  }
+
+  .step-num-wrap {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .step-dot {
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .step:hover .step-dot {
+    border-color: var(--green);
+    box-shadow: 0 0 20px var(--green-glow);
+  }
+
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ===================== INVESTIMENTO ===================== */
+  #investimento {
+    padding: 120px 48px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  #investimento .section-label {
+    justify-content: center;
+  }
+
+  #investimento .section-title {
+    text-align: center;
+    max-width: none;
+    margin-bottom: 16px;
+  }
+
+  .inv-sub {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 64px;
+  }
+
+  .pricing-card {
+    width: 100%;
+    max-width: 560px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+  }
+
+  .pricing-card::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, var(--green-dim) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .pricing-header {
+    padding: 40px 48px 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pricing-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--green);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .pricing-plan {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .pricing-desc {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .pricing-body {
+    padding: 40px 48px;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .price-currency {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .price-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .price-total {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 36px;
+  }
+
+  .price-total-line {
+    width: 24px;
+    height: 1px;
+    background: var(--muted);
+  }
+
+  .price-total-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .price-total-text strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .pricing-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  .pf-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--muted);
+    text-align: left;
+  }
+
+  .pf-check {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .pf-check svg { color: var(--green); }
+
+  /* ===================== CALCULADORA ===================== */
+  #calculadora {
+    padding: 120px 48px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .calc-header {
+    margin-bottom: 56px;
+  }
+
+  .calc-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    max-width: 1100px;
+  }
+
+  /* Inputs panel */
+  .calc-inputs {
+    background: var(--surface2);
+    padding: 48px;
+  }
+
+  .calc-inputs-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .calc-inputs-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .calc-field {
+    margin-bottom: 28px;
+  }
+
+  .calc-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .calc-input-wrap {
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: border-color 0.25s;
+    position: relative;
+  }
+
+  .calc-input-wrap:focus-within {
+    border-color: var(--green);
+    box-shadow: 0 0 0 1px var(--green);
+  }
+
+  .calc-prefix {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--green);
+    padding: 0 14px;
+    border-right: 1px solid var(--border);
+    height: 52px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .calc-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--white);
+    padding: 0 16px;
+    height: 52px;
+    width: 100%;
+  }
+
+  .calc-input::placeholder {
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* Remove arrows from number input */
+  .calc-input::-webkit-outer-spin-button,
+  .calc-input::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; }
+  .calc-input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+
+  .calc-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-top: 6px;
+    display: block;
+  }
+
+  .calc-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 16px 24px;
+    background: var(--green);
+    color: var(--black);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: opacity 0.2s, box-shadow 0.3s;
+  }
+
+  .calc-btn:hover {
+    box-shadow: 0 0 24px var(--green-glow);
+    opacity: 0.9;
+  }
+
+  /* Results panel */
+  .calc-results {
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .results-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 28px 40px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .results-status {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+
+  .results-status.active {
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green-glow);
+    animation: pulse-dot 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .calc-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 48px;
+    color: var(--muted);
+  }
+
+  .calc-empty svg { opacity: 0.2; }
+
+  .calc-empty-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-align: center;
+    line-height: 1.8;
+  }
+
+  .scenarios-wrap {
+    flex: 1;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .scenarios-wrap.visible { display: flex; }
+
+  .scenario {
+    background: var(--black);
+    padding: 28px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+
+  .scenario:hover { background: var(--surface2); }
+
+  .scenario::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+  }
+
+  .scenario.pessimista::before { background: rgba(255,80,80,0.6); }
+  .scenario.realista::before   { background: rgba(255,200,0,0.6); }
+  .scenario.otimista::before   { background: var(--green); }
+
+  .scenario-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .scenario-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .scenario.pessimista .scenario-name { color: rgba(255,80,80,0.8); }
+  .scenario.realista .scenario-name   { color: rgba(255,200,0,0.8); }
+  .scenario.otimista .scenario-name   { color: var(--green); }
+
+  .scenario-cpl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface);
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+  }
+
+  .scenario-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .metric {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .metric-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .metric-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .metric-value.profit {
+    font-size: 26px;
+  }
+
+  .metric-value.profit.positive { color: var(--green); }
+  .metric-value.profit.negative { color: rgba(255,80,80,0.8); }
+
+  .metric-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .calc-footnote {
+    padding: 16px 40px;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    display: none;
+  }
+
+  .calc-footnote.visible { display: block; }
+
+  /* ===================== CTA FINAL ===================== */
+  #cta {
+    padding: 160px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--green-dim) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .cta-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 100px);
+    line-height: 0.95;
+    margin-bottom: 16px;
+  }
+
+  .cta-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    font-style: italic;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--green);
+    color: var(--black);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 20px 48px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+
+  .cta-btn:hover::before { transform: translateX(0); }
+
+  .cta-btn:hover {
+    box-shadow: 0 0 40px var(--green-glow), 0 0 80px rgba(0,255,127,0.15);
+  }
+
+  .cta-btn svg { transition: transform 0.3s; }
+  .cta-btn:hover svg { transform: translateX(4px); }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .footer-copy {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ===================== SCROLL REVEAL ===================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    #hero { padding: 100px 24px 60px; }
+    .hero-stats { display: none; }
+    #problema, #incluido, #processo, #investimento, #cta { padding: 80px 24px; }
+    #solucao { padding: 80px 24px; grid-template-columns: 1fr; gap: 48px; }
+    .problema-grid { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .process-steps::before { display: none; }
+    .step { padding: 0 0 32px 0; }
+    .incluido-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .hero-headline { font-size: 56px; }
+    .pricing-card { max-width: 100%; }
+    .pricing-header, .pricing-body { padding: 28px 24px; }
+    .price-amount { font-size: 56px; }
+  }
+
+  /* Blinking cursor */
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: var(--green);
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+    margin-left: 4px;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Tráfego Estratégico</span>
+  <span class="nav-tag">PROPOSTA_COMERCIAL_v1.0</span>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-label">Proposta Comercial — Lançamentos Digitais</p>
+  <h1 class="hero-headline">
+    Seu próximo<br>lançamento vai<br><span>explodir</span><br>em resultados.
+  </h1>
+  <p class="hero-sub">
+    <strong>Tráfego pago estratégico</strong> para quem quer escalar lançamentos de produtos digitais com <strong>precisão cirúrgica</strong> — sem desperdício, sem achismo.
+  </p>
+  <a href="#problema" class="hero-scroll">
+    <span class="scroll-arrow">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M3 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    VER A PROPOSTA
+  </a>
+
+  <!-- Stats -->
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-number" id="cnt-anos">0</span>
+      <span class="stat-label">Anos de<br>Experiência</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" id="cnt-lanc">0</span>
+      <span class="stat-label">Lançamentos<br>Gerenciados</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" id="cnt-roi">0</span>
+      <span class="stat-label">ROI Médio<br>por Lançamento</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <p class="section-label"><span>//</span> 01 — O Problema</p>
+  <h2 class="section-title reveal">A maioria dos lançamentos fracassa<br>por uma razão simples.</h2>
+
+  <div class="problema-grid">
+    <div class="problema-item reveal reveal-delay-1">
+      <p class="problema-num">// ERRO_01</p>
+      <p class="problema-text">Verba desperdiçada em campanhas mal configuradas. O dinheiro some e os resultados <strong>nunca aparecem.</strong></p>
+    </div>
+    <div class="problema-item reveal reveal-delay-2">
+      <p class="problema-num">// ERRO_02</p>
+      <p class="problema-text">Sem rastreamento correto, é impossível saber <strong>o que está convertendo</strong> — e o que está destruindo seu caixa.</p>
+    </div>
+    <div class="problema-item reveal reveal-delay-3">
+      <p class="problema-num">// ERRO_03</p>
+      <p class="problema-text">Agências generalistas não entendem o ritmo de um lançamento. <strong>Lançamento tem janela.</strong> Errar o timing custa caro.</p>
+    </div>
+    <div class="problema-item reveal reveal-delay-4">
+      <p class="problema-num">// ERRO_04</p>
+      <p class="problema-text">Dashboards confusos, métricas erradas, decisões no escuro. Você <strong>voa sem instrumento</strong> nenhum.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section id="solucao">
+  <div class="solucao-left reveal">
+    <p class="section-label"><span>//</span> 02 — A Solução</p>
+    <h2 class="section-title">Gestão que<br>funciona no<br>ritmo do<br>lançamento.</h2>
+    <p class="solucao-body">
+      Não faço tráfego genérico. Sou especialista exclusivamente em <strong>lançamentos de produtos digitais</strong> — e isso muda tudo.
+    </p>
+    <p class="solucao-body">
+      Cada campanha é construída ao redor da <strong>janela de conversão</strong> do seu lançamento: antes, durante e depois. Cada real investido tem um propósito claro.
+    </p>
+
+    <div class="differentials">
+      <div class="diff-item"><span class="diff-dot"></span>Especialização 100% em lançamentos digitais</div>
+      <div class="diff-item"><span class="diff-dot"></span>Mais de 5 anos de operação dedicada</div>
+      <div class="diff-item"><span class="diff-dot"></span>Processo próprio e testado em múltiplos mercados</div>
+      <div class="diff-item"><span class="diff-dot"></span>Rastreamento avançado desde o primeiro dia</div>
+    </div>
+  </div>
+
+  <div class="solucao-right reveal reveal-delay-2">
+    <div class="anos-badge">
+      <span class="anos-num">5+</span>
+      <span class="anos-label">ANOS DE EXPERIÊNCIA</span>
+    </div>
+    <div class="solucao-card">
+      <span class="card-tag">// O Diferencial</span>
+      <h3 class="card-headline">Especialista é quem<br>faz uma coisa<br>melhor que todos.</h3>
+      <p class="card-body">
+        Enquanto agências generalistas dividem atenção entre e-commerce, serviços e infoprodutos — eu opero com foco total em lançamentos. Isso significa <strong>profundidade que generalista não tem.</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUÍDO -->
+<section id="incluido">
+  <div class="incluido-header">
+    <div>
+      <p class="section-label"><span>//</span> 03 — O que Está Incluído</p>
+      <h2 class="section-title reveal">Tudo que um<br>lançamento<br>precisa.</h2>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="feature-card reveal reveal-delay-1">
+      <span class="feature-num">// 01</span>
+      <svg class="feature-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="14" height="14" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="22" y="4" width="14" height="14" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="4" y="22" width="14" height="14" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="22" y="22" width="14" height="14" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <h3 class="feature-title">Gestão Estratégica de Campanhas</h3>
+      <p class="feature-desc">Criação, otimização e escala de campanhas no Meta Ads e Google Ads alinhadas à cada fase do lançamento.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <span class="feature-num">// 02</span>
+      <svg class="feature-icon" viewBox="0 0 40 40" fill="none">
+        <path d="M8 32L16 20L24 26L32 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="8" cy="32" r="2" fill="currentColor"/>
+        <circle cx="16" cy="20" r="2" fill="currentColor"/>
+        <circle cx="24" cy="26" r="2" fill="currentColor"/>
+        <circle cx="32" cy="12" r="2" fill="currentColor"/>
+      </svg>
+      <h3 class="feature-title">Rastreamento Avançado com UTMs Automáticos</h3>
+      <p class="feature-desc">Setup completo de tracking, pixels, conversões e UTMs parametrizados automaticamente para rastrear cada clique.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <span class="feature-num">// 03</span>
+      <svg class="feature-icon" viewBox="0 0 40 40" fill="none">
+        <rect x="4" y="10" width="32" height="24" rx="1" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M4 16h32" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M12 6v4M28 6v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M10 24h8M10 28h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <h3 class="feature-title">Dashboards em Tempo Real</h3>
+      <p class="feature-desc">Acesso a dashboards customizados para acompanhar métricas em tempo real — sem precisar entrar na plataforma de anúncios.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-4">
+      <span class="feature-num">// 04</span>
+      <svg class="feature-icon" viewBox="0 0 40 40" fill="none">
+        <path d="M8 20h4l4-8 6 16 4-12 4 8h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="20" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M20 11v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <h3 class="feature-title">Automações Inteligentes</h3>
+      <p class="feature-desc">Regras automáticas de otimização, alertas e ajustes de orçamento para maximizar resultados sem intervenção manual constante.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <p class="section-label"><span>//</span> 04 — O Processo</p>
+  <h2 class="section-title reveal">Do zero aos<br>resultados.</h2>
+
+  <div class="process-steps">
+    <div class="step reveal reveal-delay-1">
+      <div class="step-num-wrap">
+        <div class="step-dot"><span class="step-num">01</span></div>
+      </div>
+      <h4 class="step-title">Onboarding & Diagnóstico</h4>
+      <p class="step-desc">Mapeamento completo do produto, avatar, concorrência e histórico de campanhas anteriores.</p>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-num-wrap">
+        <div class="step-dot"><span class="step-num">02</span></div>
+      </div>
+      <h4 class="step-title">Setup de Rastreamento</h4>
+      <p class="step-desc">Instalação de pixels, eventos de conversão, UTMs automáticos e integração com dashboards.</p>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <div class="step-num-wrap">
+        <div class="step-dot"><span class="step-num">03</span></div>
+      </div>
+      <h4 class="step-title">Estratégia e Criação</h4>
+      <p class="step-desc">Definição da estratégia de campanha por fase do lançamento com metas e orçamentos claros.</p>
+    </div>
+    <div class="step reveal reveal-delay-4">
+      <div class="step-num-wrap">
+        <div class="step-dot"><span class="step-num">04</span></div>
+      </div>
+      <h4 class="step-title">Execução & Otimização</h4>
+      <p class="step-desc">Gestão ativa das campanhas com otimizações diárias e ajustes em tempo real durante o lançamento.</p>
+    </div>
+    <div class="step reveal" style="transition-delay:0.5s">
+      <div class="step-num-wrap">
+        <div class="step-dot"><span class="step-num">05</span></div>
+      </div>
+      <h4 class="step-title">Relatório & Escala</h4>
+      <p class="step-desc">Análise pós-lançamento com aprendizados, relatório completo e estratégia para o próximo ciclo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTIMENTO -->
+<section id="investimento">
+  <p class="section-label"><span>//</span> 05 — Investimento</p>
+  <h2 class="section-title reveal">Seu investimento.</h2>
+  <p class="inv-sub reveal reveal-delay-1">Uma estrutura clara, sem surpresas.</p>
+
+  <div class="pricing-card reveal reveal-delay-2">
+    <div class="pricing-header">
+      <span class="pricing-tag">// Contrato Inicial</span>
+      <p class="pricing-plan">Gestão de Tráfego — Lançamentos</p>
+      <p class="pricing-desc">Contrato de 3 meses com pagamento mensal</p>
+    </div>
+    <div class="pricing-body">
+      <div class="price-row">
+        <span class="price-currency">R$</span>
+        <span class="price-amount">3.000</span>
+        <span class="price-period">/mês</span>
+      </div>
+      <div class="price-total">
+        <span class="price-total-line"></span>
+        <span class="price-total-text">Total do contrato: <strong>R$ 9.000</strong> em 3x mensais</span>
+      </div>
+
+      <div class="pricing-features">
+        <div class="pf-item">
+          <span class="pf-check">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Gestão completa de campanhas (Meta Ads + Google Ads)
+        </div>
+        <div class="pf-item">
+          <span class="pf-check">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Setup completo de rastreamento avançado
+        </div>
+        <div class="pf-item">
+          <span class="pf-check">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          UTMs automáticos e dashboards em tempo real
+        </div>
+        <div class="pf-item">
+          <span class="pf-check">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Automações inteligentes e relatórios mensais
+        </div>
+        <div class="pf-item">
+          <span class="pf-check">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Suporte direto durante toda a janela de lançamento
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section id="calculadora">
+  <div class="calc-header">
+    <p class="section-label"><span>//</span> 06 — Simulador de Resultado</p>
+    <h2 class="section-title reveal">Calcule o lucro<br>do seu lançamento.</h2>
+  </div>
+
+  <div class="calc-layout reveal reveal-delay-1">
+
+    <!-- Inputs -->
+    <div class="calc-inputs">
+      <p class="calc-inputs-title">// Parâmetros do lançamento</p>
+
+      <div class="calc-field">
+        <label class="calc-label" for="inp-ticket">Ticket do produto</label>
+        <div class="calc-input-wrap">
+          <span class="calc-prefix">R$</span>
+          <input id="inp-ticket" class="calc-input" type="number" min="0" step="1" placeholder="997">
+        </div>
+        <span class="calc-hint">Valor de venda do produto ou serviço</span>
+      </div>
+
+      <div class="calc-field">
+        <label class="calc-label" for="inp-cpl">CPL médio (custo por lead)</label>
+        <div class="calc-input-wrap">
+          <span class="calc-prefix">R$</span>
+          <input id="inp-cpl" class="calc-input" type="number" min="0" step="0.01" placeholder="4.50">
+        </div>
+        <span class="calc-hint">Os 3 cenários variam este valor: ±35% e +60%</span>
+      </div>
+
+      <div class="calc-field">
+        <label class="calc-label" for="inp-conv">Taxa de conversão da lista</label>
+        <div class="calc-input-wrap">
+          <span class="calc-prefix">%</span>
+          <input id="inp-conv" class="calc-input" type="number" min="0" max="100" step="0.1" placeholder="2.5">
+        </div>
+        <span class="calc-hint">% dos leads que compram durante o lançamento</span>
+      </div>
+
+      <div class="calc-field">
+        <label class="calc-label" for="inp-leads">Tamanho da lista (leads)</label>
+        <div class="calc-input-wrap">
+          <span class="calc-prefix">#</span>
+          <input id="inp-leads" class="calc-input" type="number" min="1" step="100" placeholder="1000">
+        </div>
+        <span class="calc-hint">Quantos leads você pretende capturar</span>
+      </div>
+
+      <button class="calc-btn" id="calc-run">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        CALCULAR CENÁRIOS
+      </button>
+    </div>
+
+    <!-- Results -->
+    <div class="calc-results">
+      <p class="results-title">
+        <span class="results-status" id="results-status"></span>
+        OUTPUT — PROJEÇÃO DE RESULTADOS
+      </p>
+
+      <div class="calc-empty" id="calc-empty">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <rect x="6" y="6" width="36" height="36" rx="2" stroke="#5A6070" stroke-width="1.5"/>
+          <path d="M14 24h4l4-8 6 16 4-10 4 8h6" stroke="#5A6070" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="calc-empty-text">Preencha os parâmetros<br>e calcule seus cenários</p>
+      </div>
+
+      <div class="scenarios-wrap" id="scenarios-wrap">
+        <div class="scenario pessimista" id="sc-pessimista">
+          <div class="scenario-header">
+            <span class="scenario-name">Pessimista</span>
+            <span class="scenario-cpl" id="sc-pess-cpl">CPL: R$ —</span>
+          </div>
+          <div class="scenario-metrics">
+            <div class="metric">
+              <span class="metric-label">Investimento</span>
+              <span class="metric-value" id="sc-pess-inv">—</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Vendas</span>
+              <span class="metric-value" id="sc-pess-vendas">—</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Faturamento</span>
+              <span class="metric-value" id="sc-pess-fat">—</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Lucro líquido</span>
+              <span class="metric-value profit" id="sc-pess-lucro">—</span>
+              <span class="metric-sub" id="sc-pess-roas"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario realista" id="sc-realista">
+          <div class="scenario-header">
+            <span class="scenario-name">Realista</span>
+            <span class="scenario-cpl" id="sc-real-cpl">CPL: R$ —</span>
+          </div>
+          <div class="scenario-metrics">
+            <div class="metric">
+              <span class="metric-label">Investimento</span>
+              <span class="metric-value" id="sc-real-inv">—</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Vendas</span>
+              <span class="metric-value" id="sc-real-vendas">—</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Faturamento</span>
+              <span class="metric-value" id="sc-real-fat">—</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Lucro líquido</span>
+              <span class="metric-value profit" id="sc-real-lucro">—</span>
+              <span class="metric-sub" id="sc-real-roas"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario otimista" id="sc-otimista">
+          <div class="scenario-header">
+            <span class="scenario-name">Otimista</span>
+            <span class="scenario-cpl" id="sc-otim-cpl">CPL: R$ —</span>
+          </div>
+          <div class="scenario-metrics">
+            <div class="metric">
+              <span class="metric-label">Investimento</span>
+              <span class="metric-value" id="sc-otim-inv">—</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Vendas</span>
+              <span class="metric-value" id="sc-otim-vendas">—</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Faturamento</span>
+              <span class="metric-value" id="sc-otim-fat">—</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Lucro líquido</span>
+              <span class="metric-value profit" id="sc-otim-lucro">—</span>
+              <span class="metric-sub" id="sc-otim-roas"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="calc-footnote" id="calc-footnote">
+        * CPL variado em -35% (otimista), base (realista) e +60% (pessimista) — demais variáveis fixas.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta">
+  <span class="cta-label">// Próximo passo</span>
+  <h2 class="cta-headline reveal">Pronto para<br>escalar?</h2>
+  <p class="cta-sub reveal reveal-delay-1">Vagas limitadas — trabalho com poucos clientes para garantir qualidade total.</p>
+
+  <button class="cta-btn reveal reveal-delay-2">
+    Assinar Contrato
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Tráfego Estratégico</span>
+  <span class="footer-copy">PROPOSTA_COMERCIAL © 2025</span>
+</footer>
+
+<script>
+  // ── Scroll Reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Counter Animation ──
+  function animateCount(el, target, suffix, duration = 1800) {
+    let start = null;
+    const step = (ts) => {
+      if (!start) start = ts;
+      const progress = Math.min((ts - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(ease * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // ── Calculadora ──
+  const fmtBRL = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  const fmtNum = (v) => Math.round(v).toLocaleString('pt-BR');
+
+  function runCalc(ticket, cplBase, convRate, leads) {
+    const scenarios = [
+      { key: 'pess', label: 'pessimista', cplMult: 1.6 },
+      { key: 'real', label: 'realista',   cplMult: 1.0 },
+      { key: 'otim', label: 'otimista',   cplMult: 0.65 },
+    ];
+
+    scenarios.forEach(({ key, cplMult }) => {
+      const cpl       = cplBase * cplMult;
+      const investido = leads * cpl;
+      const vendas    = leads * (convRate / 100);
+      const fat       = vendas * ticket;
+      const lucro     = fat - investido;
+      const roas      = investido > 0 ? (fat / investido).toFixed(2) : 0;
+
+      document.getElementById(`sc-${key}-cpl`).textContent    = `CPL: ${fmtBRL(cpl)}`;
+      document.getElementById(`sc-${key}-inv`).textContent    = fmtBRL(investido);
+      document.getElementById(`sc-${key}-vendas`).textContent = fmtNum(vendas);
+      document.getElementById(`sc-${key}-fat`).textContent    = fmtBRL(fat);
+
+      const lucroEl = document.getElementById(`sc-${key}-lucro`);
+      lucroEl.textContent = fmtBRL(lucro);
+      lucroEl.className = `metric-value profit ${lucro >= 0 ? 'positive' : 'negative'}`;
+
+      document.getElementById(`sc-${key}-roas`).textContent = `ROAS ${roas}x`;
+    });
+  }
+
+  document.getElementById('calc-run').addEventListener('click', () => {
+    const ticket = parseFloat(document.getElementById('inp-ticket').value);
+    const cpl    = parseFloat(document.getElementById('inp-cpl').value);
+    const conv   = parseFloat(document.getElementById('inp-conv').value);
+    const leads  = parseFloat(document.getElementById('inp-leads').value);
+
+    if (!ticket || !cpl || !conv || !leads) {
+      const empty = document.getElementById('calc-empty');
+      empty.style.color = 'rgba(255,80,80,0.7)';
+      empty.querySelector('.calc-empty-text').textContent = 'Preencha todos\nos campos acima.';
+      return;
+    }
+
+    runCalc(ticket, cpl, conv, leads);
+
+    document.getElementById('calc-empty').style.display     = 'none';
+    document.getElementById('scenarios-wrap').classList.add('visible');
+    document.getElementById('calc-footnote').classList.add('visible');
+    document.getElementById('results-status').classList.add('active');
+  });
+
+  // Allow Enter key to trigger calc
+  ['inp-ticket','inp-cpl','inp-conv','inp-leads'].forEach(id => {
+    document.getElementById(id).addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('calc-run').click();
+    });
+  });
+
+  const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCount(document.getElementById('cnt-anos'), 5, '+');
+        animateCount(document.getElementById('cnt-lanc'), 80, '+');
+        animateCount(document.getElementById('cnt-roi'), 7, 'x');
+        heroObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+
+  heroObserver.observe(document.getElementById('hero'));
+
+  // ── Nav glow on scroll ──
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.borderBottomColor = window.scrollY > 50
+      ? 'rgba(0,255,127,0.12)'
+      : 'rgba(255,255,255,0.06)';
+  });
+</script>
+</body>
+</html>
